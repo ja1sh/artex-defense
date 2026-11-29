@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
 <title id="title">ARTEX Defense Lab workflow</title>
-<desc id="desc">Normalize telemetry, apply seven behavioral rules and two upstream fingerprints, correlate five scenarios, and replay synthetic fixtures. Synthetic validation only; not attacker attribution or live SIEM validation.</desc>
+<desc id="desc">Normalize telemetry, apply seven behavioral rules and two upstream fingerprints, correlate five scenarios, and replay test fixtures. Offline replay does not establish attacker attribution or live SIEM validation.</desc>
 <defs>
   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1525"/><stop offset="1" stop-color="#111b30"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#4da8ba" stop-opacity=".23"/><stop offset="1" stop-color="#4da8ba" stop-opacity="0"/></radialGradient>
@@ -40,5 +40,5 @@
 <text x="916" y="229" fill="#8faabf" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" letter-spacing="1.5">04</text>
 <g fill="none" stroke="#b0d4de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="933" cy="269" r="16"/><path d="M925 269l6 6 12 -13"/></g>
 <text x="916" y="334" fill="#e7f0f8" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="400">Validate</text>
-<text x="916" y="367" fill="#b2c5d5" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400">Synthetic fixture replay</text>
+<text x="916" y="367" fill="#b2c5d5" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400">Offline fixture replay</text>
 </svg>

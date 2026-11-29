@@ -1,2 +1,2 @@
-{"TenantId":"synthetic-tenant","ApplicationId":"synthetic-app","SessionId":"synthetic-session","EventId":"web-01","Timestamp":"2026-11-29T00:00:00Z","EventType":"web","AttackCategory":"sqli","cs-user-agent":"artex-enrich/1.0"}
-{"TenantId":"synthetic-tenant","ApplicationId":"synthetic-app","SessionId":"synthetic-session","EventId":"auth-02","Timestamp":"2026-11-29T00:01:00Z","EventType":"auth","Outcome":"success"}
+{"TenantId":"test-tenant","ApplicationId":"test-app","SessionId":"test-session","EventId":"web-01","Timestamp":"2026-11-29T00:00:00Z","EventType":"web","AttackCategory":"sqli","cs-user-agent":"artex-enrich/1.0"}
+{"TenantId":"test-tenant","ApplicationId":"test-app","SessionId":"test-session","EventId":"auth-02","Timestamp":"2026-11-29T00:01:00Z","EventType":"auth","Outcome":"success"}

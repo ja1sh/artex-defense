@@ -1,4 +1,4 @@
-"""Exercise the public offline replay entry point on paired synthetic controls."""
+"""Exercise the public offline replay entry point on paired replay controls."""
 import json
 from pathlib import Path
 import subprocess

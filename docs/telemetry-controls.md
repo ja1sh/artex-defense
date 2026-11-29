@@ -1,7 +1,7 @@
 # Replay controls: missing fingerprint vs. missing join
 
 Check whether the HTTP marker and the behavioral correlation stand on their
-own. These four synthetic cases use the same two normalized records: a web
+own. These four replay cases use the same two normalized records: a web
 security event and a successful login one minute later. Run each file separately.
 No requests, payloads, external services, or real identifiers are used.
 

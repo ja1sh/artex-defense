@@ -5,7 +5,7 @@
 Determine whether telemetry can expose suspicious web-to-access and cloud identity
 chains without claiming ARTEX attribution. First pass is **offline only**. No
 scanner, exploit, persistence, secret extraction or ARTEX execution is included.
-Use synthetic values; never insert real credentials or restricted customer data.
+Use test-only values; never insert real credentials or restricted customer data.
 
 For a later live lab, obtain written scope, tenant/hosts, owner, test identities,
 change window, rollback and stop conditions. Use an isolated non-production tenant,
