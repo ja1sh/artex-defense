@@ -1,13 +1,13 @@
 # ARTEX Defense Lab
 
-**v0.1.0 • Experimental detection engineering • Synthetic validation**
+**v0.1.0 • Experimental detection engineering • Offline replay**
 
 A Sigma detection pack and offline purple-team test harness for ARTEX-relevant
 behavior. Includes seven behavioral rules, five correlations and two upstream
 Xint/Theori fingerprints, with fixtures, telemetry requirements and a validation
 playbook.
 
-![ARTEX Defense Lab workflow: normalize telemetry, apply seven behavioral rules and two upstream fingerprints, correlate five scenarios, and validate with positive, benign and known-false-positive fixtures. Synthetic tests are not attribution or production validation.](docs/assets/defense-workflow.svg)
+![ARTEX Defense Lab workflow: normalize telemetry, apply seven behavioral rules and two upstream fingerprints, correlate five scenarios, and validate with positive, benign and known-false-positive fixtures. Offline replay does not establish attribution or production validation.](docs/assets/defense-workflow.svg)
 
 ## Original ARTEX source
 
@@ -57,7 +57,7 @@ fixture produces one known false positive.
 
 The test suite checks Sigma parsing and rule references, atomic matching,
 correlation order and time windows, identity boundaries, distinct counts, upstream
-file integrity and atomic Splunk query compilation. Synthetic fixtures cover
+file integrity and atomic Splunk query compilation. Test fixtures cover
 positive sequences, benign activity and an approved-automation false positive.
 
 Live ARTEX execution and SIEM runtime behavior have not been validated. Matches
