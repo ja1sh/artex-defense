@@ -49,6 +49,7 @@ fixture produces one known false positive.
 - `src/`: bounded offline reference evaluator, **not a general Sigma engine**.
 - `tests/`, `fixtures/`: parser, reference, logic, scope, boundary and replay checks.
 - [Purple-team playbook](docs/purple-team-playbook.md)
+- [PlexTrac Runbooks V2 test plan and operator guide](docs/plextrac/ARTEX-Defense-PlexTrac-Operator-Guide.md)
 - [Telemetry contract and deployment](docs/telemetry.md)
 - [Coverage and evidence](docs/coverage.md)
 - [Sources and licensing](docs/sources.md)

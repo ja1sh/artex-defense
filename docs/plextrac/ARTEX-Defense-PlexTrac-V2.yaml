@@ -1,0 +1,321 @@
+# ARTEX Defense | PlexTrac Runbooks V2 candidate; see the operator guide.
+methodologies:
+- id: cc6cc77f357b9180bd4c1de41
+  name: ARTEX Defense Validation
+  shortName: AD-METHOD
+  description: Defender-side validation of telemetry, correlations and triage.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+tactics:
+- id: cd380d50f63db003dbd0b9844
+  name: Scope and closure
+  shortName: AD-SCOPE
+  description: Scope, decisions and remediation
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  methodologyIds:
+  - cc6cc77f357b9180bd4c1de41
+- id: c12fa2c1af21866481a61f91a
+  name: Web visibility
+  shortName: AD-WEB
+  description: HTTP headers and application event joins
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  methodologyIds:
+  - cc6cc77f357b9180bd4c1de41
+- id: c98ffdeda1247526cfe25f360
+  name: Cloud visibility
+  shortName: AD-CLOUD
+  description: Cloud identity and resource telemetry
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  methodologyIds:
+  - cc6cc77f357b9180bd4c1de41
+techniques:
+- id: cbadd3a84f6c60127299b8740
+  name: Confirm scope and telemetry
+  shortName: PTX-00-CHECK
+  description: Set the engagement boundary and prove that required logs arrive before scoring alerts.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - cd380d50f63db003dbd0b9844
+- id: cc23d5117dc3b797d6f18ed92
+  name: Check archived User-Agent fingerprint
+  shortName: PTX-01-CHECK
+  description: Verify the two existing atomic header fingerprints without inferring tool attribution.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - c12fa2c1af21866481a61f91a
+- id: c0d2b59076bc7dc59ceadc0e2
+  name: Correlate web events without a fingerprint
+  shortName: PTX-02-CHECK
+  description: Distinguish lack of a recognizable header from a missing session key.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - c12fa2c1af21866481a61f91a
+- id: cf4fed239526b5a5ecc9a7c30
+  name: Verify cloud identity correlations
+  shortName: PTX-03-CHECK
+  description: Check whether detection follows the initiating identity rather than the target object.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - c98ffdeda1247526cfe25f360
+- id: c52a6b35f79b313ff62af9a1c
+  name: Verify the distinct vault threshold
+  shortName: PTX-04-CHECK
+  description: Check resource distinctness within the same tenant, actor and vault.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - c98ffdeda1247526cfe25f360
+- id: cf5e504e6e347b1c1fd2e734c
+  name: Triage benign and approved activity
+  shortName: PTX-05-CHECK
+  description: Evaluate both a clean baseline and the known correlation caused by legitimate activity.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - cd380d50f63db003dbd0b9844
+- id: c5719eb0029312886b2658d37
+  name: Score, report and retest
+  shortName: PTX-06-CHECK
+  description: Capture actionable gaps without conflating offline behavior, SIEM results or prevention.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  tacticIds:
+  - cd380d50f63db003dbd0b9844
+repositories:
+- id: cc9bc3d783af43d656973d875
+  name: ARTEX Defense Exercises
+  shortName: AD-REPO
+  description: Reusable defensive replay procedures.
+  type: private
+  origin: custom
+  isEditable: true
+procedures:
+- id: c9c6d00eeeef18382028517a0
+  name: PTX-00 Confirm scope and telemetry
+  shortName: PTX-00
+  description: Set the engagement boundary and prove that required logs arrive before scoring alerts.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - cbadd3a84f6c60127299b8740
+  executionSteps:
+  - description: 'Exercise lead: record the approved test dataset or offline-only scope, operators, UTC test
+      window, stop contact, pinned rule revision and cleanup owner. Disable forwarding, ticket creation and
+      response actions. Stop if records appear outside the isolated path or contain secrets or real customer
+      data.'
+    successCriteria: Scope and authorization are recorded. No production sources or response actions are in
+      scope.
+  - description: 'Blue: map source fields to EventId and UTC event time; verify trusted tenant/app/session
+      joins for web, initiating actor for cloud, and stable resource IDs for vault. Run fixture files separately.
+      Preserve relative event times when shifting to an approved test window, and record the time shift.'
+    successCriteria: One redacted record from each in-scope source confirms time and field mapping; missing
+      sources are marked not evaluated.
+- id: cb0f573825e3a38dcf30df77d
+  name: PTX-01 Check archived User-Agent fingerprint
+  shortName: PTX-01
+  description: Verify the two existing atomic header fingerprints without inferring tool attribution.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - cc23d5117dc3b797d6f18ed92
+  executionSteps:
+  - description: Replay fixtures/archive_fingerprints.jsonl from the pinned pack. Record matched rule names,
+      event IDs and attribution credit.
+    successCriteria: 'Three atomic matches: one web_artex_enrich_user_agent and two web_artex_api_recon_user_agent,
+      credited to Xint; zero correlation alerts.'
+  - description: Compare generic and absent header cases from the telemetry-controls fixtures. Note whether
+      the mapped User-Agent field arrived.
+    successCriteria: Neither header control triggers either fingerprint. A fingerprint match alone is not
+      ARTEX attribution.
+- id: c736cd24fb1b5586c10f284e2
+  name: PTX-02 Correlate web events without a fingerprint
+  shortName: PTX-02
+  description: Distinguish lack of a recognizable header from a missing session key.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - c0d2b59076bc7dc59ceadc0e2
+  executionSteps:
+  - description: Replay marker-present, generic-header, header-absent and session-unmapped separately from
+      the telemetry-controls fixtures. Preserve labels as log fields; do not send traffic.
+    successCriteria: ad_probe_then_login appears once in each of the first three cases and not in session-unmapped.
+      Web and auth atomic matches remain in all four.
+  - description: Replay the positive baseline and check ad_login_then_sensitive_read. Verify TenantId, ApplicationId,
+      trusted SessionId, successful access outcome and restricted classification in redacted evidence. If
+      the session key is absent, do not substitute an IP or User-Agent.
+    successCriteria: The baseline produces one ordered restricted-read correlation. A missing required join
+      is a coverage gap, not a clean result.
+- id: cfd4718f7bf87dc03a7482219
+  name: PTX-03 Verify cloud identity correlations
+  shortName: PTX-03
+  description: Check whether detection follows the initiating identity rather than the target object.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - cf4fed239526b5a5ecc9a7c30
+  executionSteps:
+  - description: Use the positive fixture's Graph and audit records only. Compare initiating ActorId and TenantId
+      on both sides of each join, UTC event time and the role's privilege enrichment.
+    successCriteria: One ad_discovery_then_credential and one ad_discovery_then_role; each ties to the correct
+      initiating actor.
+  - description: In isolated copies of the relevant ordered pairs, change only the final actor for one test
+      and move only the final timestamp beyond ten minutes in another. Separate each replay and preserve the
+      original positive result.
+    successCriteria: No target correlation in either negative control; the individual records remain visible.
+- id: c02f41283bac2b554d39abefc
+  name: PTX-04 Verify the distinct vault threshold
+  shortName: PTX-04
+  description: Check resource distinctness within the same tenant, actor and vault.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - c52a6b35f79b313ff62af9a1c
+  executionSteps:
+  - description: Use only the vault records in the positive fixture. Compare the full set with a copy containing
+      nine records and another where the tenth event repeats the ninth ResourceId but keeps its own EventId.
+    successCriteria: ad_bulk_secrets fires once on ten distinct resources; no alert on nine or on ten records
+      spanning only nine resources.
+  - description: Capture tenant, actor, vault, count, event-time span and redacted resource identities. Use
+      labels only; no vault access or secret retrieval is part of the exercise.
+    successCriteria: Distinct-resource count and grouping are documented independently of event volume.
+- id: c7ac0ff1cb06ad3aa0861adf3
+  name: PTX-05 Triage benign and approved activity
+  shortName: PTX-05
+  description: Evaluate both a clean baseline and the known correlation caused by legitimate activity.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - cf5e504e6e347b1c1fd2e734c
+  executionSteps:
+  - description: Replay fixtures/benign.jsonl and fixtures/known_false_positive.jsonl separately. For the
+      latter, have Blue check the exercise change record, identity and approved window.
+    successCriteria: 'Benign fixture: zero correlations. Approved rotation: one ad_discovery_then_credential,
+      recorded as expected benign activity, not as a detector miss or incident.'
+  - description: If the alert is noisy, assign a tuning owner and require a retest of both approved and unexpected
+      activity before rollout.
+    successCriteria: Disposition is evidenced; no blanket exclusion for all administrators or service accounts.
+- id: c1aa40095438ec031e9370e09
+  name: PTX-06 Score, report and retest
+  shortName: PTX-06
+  description: Capture actionable gaps without conflating offline behavior, SIEM results or prevention.
+  origin: custom
+  isEditable: true
+  sourceId: ''
+  sourceKey: ''
+  sourceValue: ''
+  tags: []
+  repositoryId: cc9bc3d783af43d656973d875
+  techniqueIds:
+  - c5719eb0029312886b2658d37
+  executionSteps:
+  - description: 'Observer: record evaluation mode, procedure ID, expected and observed rule/event IDs, time
+      range, evidence references and detection/triage outcome. Classify discrepancies as ingestion, mapping,
+      rule logic, expected benign or not evaluated. Do not mark blocked or prevented; those controls were
+      not exercised.'
+    successCriteria: Each case has an evidence-backed outcome. No-alert controls distinguish a valid non-match
+      from missing input.
+  - description: Assign each confirmed gap an owner, due date and repeatable retest. Clean up the isolated
+      test dataset according to policy; have the lead verify evidence and submit the engagement only if approved.
+    successCriteria: Report is ready for review with no credentials, personal data or raw customer logs attached.
+testPlan: &ref_0
+  id: ca6dd93dcd867059dc217004c
+  title: ARTEX Defense | Purple Team Detection Validation v1
+  description: 'Run an evidence-led detection exercise with ARTEX Defense fixtures. Use offline replay first;
+    verify the organization''s SIEM only in an approved isolated dataset. No ARTEX, target traffic, credential
+    changes, secret access or prevention tests. Base pack: https://github.com/ja1sh/artex-defense/tree/5a4e51882430a4ade21156441cc4f6b600aad2ed
+    . Telemetry controls: https://github.com/ja1sh/artex-defense/tree/8c461b0758c10f0ea6de5980aa6be7b083c88eea/fixtures/telemetry-controls
+    .'
+  type: custom
+  origin: custom
+  isEditable: true
+  procedureIds:
+  - c9c6d00eeeef18382028517a0
+  - cb0f573825e3a38dcf30df77d
+  - c736cd24fb1b5586c10f284e2
+  - cfd4718f7bf87dc03a7482219
+  - c02f41283bac2b554d39abefc
+  - c7ac0ff1cb06ad3aa0861adf3
+  - c1aa40095438ec031e9370e09
+  tags: []
+runbook: *ref_0
