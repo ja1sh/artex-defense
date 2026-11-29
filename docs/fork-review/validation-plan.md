@@ -12,4 +12,7 @@ Use synthetic, normalized events and the current ARTEX Defense [telemetry contra
 | V06: Incomplete logging | Omit the required identity or resource join key in a separate run | Treat any non-match as a measured coverage gap; do not report “no activity.” |
 | V07: Authorized deployment audit | Use synthetic success, denial and missing-log records | The ingest pipeline distinguishes decisions, tracks collection gaps and enforces retention/redaction policy. Not external tool attribution. |
 
+The [runnable offline telemetry controls](../telemetry-controls.md) cover V02
+and a missing-session example of V06. They do not validate a SIEM.
+
 Record backend and rule version, data sources and fields, fixture ID, expected versus observed rule ID, the result and any exceptions. Keep test data free of credentials and production identifiers. Start with behavior alerts in audit-only mode and review approved change patterns with the team operating those identities before tuning thresholds or adding exclusions.

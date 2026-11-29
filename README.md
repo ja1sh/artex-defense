@@ -50,6 +50,7 @@ fixture produces one known false positive.
 - `tests/`, `fixtures/`: parser, reference, logic, scope, boundary and replay checks.
 - [Purple-team playbook](docs/purple-team-playbook.md)
 - [Telemetry contract and deployment](docs/telemetry.md)
+- [Replay controls for missing headers and session joins](docs/telemetry-controls.md)
 - [Coverage and evidence](docs/coverage.md)
 - [Sources and licensing](docs/sources.md)
 
